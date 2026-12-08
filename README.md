@@ -12,3 +12,8 @@ Laman utama S.T.P.U. Hosting: GitHub Pages → https://stpuitu.github.io/main/
 ## Nota
 - Pelanggan lama (kata laluan) tiada lagi: kaedah e-mel + kata laluan dibuang Dis 2026; semua guna Google Sign-In.
 - Pane browser terbenam (cth. pane dalam aplikasi) boleh memberi ralat 400 pada "Use another account" Google; ini sekatan Google, bukan bug sistem. Guna Chrome/Edge/telefon biasa.
+
+## Status keselamatan (8 Dis 2026)
+- Admin: API POST sahaja, token tidak dalam URL (GAS v35); log masuk Google, senarai e-mel admin.
+- Daftar: Google Sign-In sahaja (GAS v16); IC sama e-mel lain tidak disekat, ditanda lajur IC_KONFLIK; sandaran mingguan ke Drive.
+- Tempah: semakan perlu IC + 4 digit akhir telefon (GAS v34); wajib daftar sebelum buka borang (gate di page; had: pautan Form terus masih boleh dibuka); semakan berkala tempahan IC tak daftar ke tab SEMAKAN_TAK_DAFTAR.
