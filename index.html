@@ -71,6 +71,8 @@
     gap: 20px;
   }
   .logo-group { display: flex; align-items: center; gap: 16px; }
+  .logo-imgs { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .logo-imgs img { height: 44px; width: auto; display: block; }
   .logo-icon {
     width: 52px; height: 52px;
     background: var(--green-dark);
@@ -545,8 +547,8 @@
     .topbar { font-size: 10px; padding: 7px 16px; letter-spacing: 0; }
     header { padding: 0 16px; position: relative; }
     .header-inner { padding: 12px 0; gap: 12px; }
-    .logo-icon { width: 40px; height: 40px; border-radius: 8px; }
-    .logo-icon svg { width: 22px; height: 22px; }
+    .logo-imgs { gap: 5px; }
+    .logo-imgs img { height: 30px; }
     .logo-text h1 { font-size: 15px; }
     .logo-text p { font-size: 10px; }
     .header-cta { padding: 9px 16px; font-size: 12px; }
@@ -624,14 +626,10 @@
 <header>
   <div class="header-inner">
     <div class="logo-group">
-      <div class="logo-icon">
-        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M15 4C10.5 4 7 7 7 11c0 2.5 1.2 4.5 3 6L8 22h14l-2-5c1.8-1.5 3-3.5 3-6 0-4-3.5-7-8-7z" fill="rgba(255,255,255,0.9)"/>
-          <ellipse cx="11" cy="10" rx="1.5" ry="2" fill="#1a3d1f"/>
-          <ellipse cx="19" cy="10" rx="1.5" ry="2" fill="#1a3d1f"/>
-          <path d="M10 16c1.5 2 8.5 2 10 0" stroke="#1a3d1f" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M8 22h14l-1 4H9l-1-4z" fill="rgba(200,149,42,0.6)"/>
-        </svg>
+      <div class="logo-imgs">
+        <img src="assets/s_1-Jata-KPKM.png" alt="Jata Kementerian Pertanian dan Keterjaminan Makanan">
+        <img src="assets/s_2-Logo-DVS.png" alt="Jabatan Perkhidmatan Veterinar">
+        <img src="assets/s_3-Logo-TVET-Malaysia.png" alt="TVET Malaysia">
       </div>
       <div class="logo-text">
         <h1>STPU</h1>
