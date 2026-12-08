@@ -6,7 +6,7 @@ Laman utama S.T.P.U. Hosting: GitHub Pages → https://stpuitu.github.io/main/
   - Header: 3 logo rasmi (Jata KPKM, JPV, TVET Malaysia) + butang **Daftar / Log Masuk** (kekal kelihatan di telefon, dikecilkan).
   - Butang **Daftar / Log Masuk** (header, hero, CTA bawah) → https://stpuitu.github.io/daftar/ — satu pintu Google Sign-In untuk pelanggan baharu (daftar) dan sedia ada (log masuk).
   - Footer: pautan halus "Kegunaan admin sahaja" → https://stpuitu.github.io/admin/ (admin guna halaman sendiri; butang Google di /daftar/ ialah untuk pelanggan dan akan mendaftarkan admin sebagai pembeli).
-- PWA (Dis 2026): `manifest.json` + `sw.js` (cache `stpu-main-cache-v1`, halaman network-first, aset cache-first). Naikkan versi `CACHE_NAME` bila ubah fail yang di-cache. Scope `/main/` sahaja; /daftar/ dan /tempah/ ialah PWA berasingan.
+- PWA (Dis 2026): `manifest.json` + `sw.js` (cache `stpu-main-cache-v2`, halaman network-first, aset cache-first). Naikkan versi `CACHE_NAME` bila ubah fail yang di-cache. Scope `/main/` sahaja; /daftar/ dan /tempah/ ialah PWA berasingan.
 - `privasi.html`: dasar privasi (digunakan oleh skrin persetujuan Google OAuth)
 - `assets/`: logo yang dihos sendiri (jangan guna pautan ibb.co — sering rosak)
 
