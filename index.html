@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STPU — Sistem Tempahan Produk Unggas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark: #1a3d1f;
+    --green-mid: #2d6a35;
+    --green-light: #4a9957;
+    --green-pale: #e8f4e9;
+    --green-softer: #c8e6c9;
+    --gold: #c8952a;
+    --gold-light: #f0c060;
+    --gold-pale: #fdf6e3;
+    --cream: #faf8f3;
+    --text-dark: #1a2418;
+    --text-mid: #3a4a3c;
+    --text-muted: #6b7c6d;
+    --border: #d4e4d5;
+    --white: #ffffff;
+    --red-warn: #8b2020;
+    --red-warn-bg: #fdf0f0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+  }
+
+  /* ─── TOPBAR ─── */
+  .topbar {
+    background: var(--green-dark);
+    color: rgba(255,255,255,0.75);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-align: center;
+    padding: 8px 20px;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(26,61,31,0.08);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    gap: 20px;
+  }
+  .logo-group { display: flex; align-items: center; gap: 16px; }
+  .logo-icon {
+    width: 52px; height: 52px;
+    background: var(--green-dark);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-icon svg { width: 30px; height: 30px; }
+  .logo-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--green-dark);
+    line-height: 1.2;
+  }
+  .logo-text p {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 400;
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+  .header-cta {
+    background: var(--green-mid);
+    color: white;
+    padding: 11px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+  }
+  .header-cta:hover { background: var(--green-dark); transform: translateY(-1px); }
+  .header-cta:active { transform: translateY(0); }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(160deg, var(--green-dark) 0%, #2a5230 60%, var(--green-mid) 100%);
+    color: white;
+    padding: 80px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 400px; height: 400px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 300px; height: 300px;
+    background: rgba(200,149,42,0.08);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 60px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(200,149,42,0.25);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(200,149,42,0.3);
+    margin-bottom: 20px;
+  }
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    color: white;
+  }
+  .hero h2 span { color: var(--gold-light); }
+  .hero p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    max-width: 540px;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: white;
+    padding: 14px 36px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(200,149,42,0.35);
+  }
+  .btn-primary:hover { background: #b8851e; transform: translateY(-2px); box-shadow: 0 6px 24px rgba(200,149,42,0.45); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.12);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+
+  .hero-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 20px 28px;
+    text-align: center;
+    min-width: 160px;
+  }
+  .stat-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .stat-card .lbl {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── NOTIS ─── */
+  .section { padding: 64px 40px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .notis-section { background: var(--red-warn-bg); border-top: 4px solid var(--red-warn); }
+  .notis-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red-warn);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+  }
+  .notis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .notis-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: white;
+    border: 1px solid #f5cccc;
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .notis-icon {
+    width: 28px; height: 28px;
+    background: #fde8e8;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--red-warn);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .notis-item p {
+    font-size: 13px;
+    color: #5a2020;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* ─── SYARAT TEMPAHAN ─── */
+  .syarat-section { background: var(--white); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+  }
+  .section-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+    font-weight: 400;
+  }
+  .syarat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .syarat-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: var(--green-pale);
+    border-radius: 10px;
+    border: 1px solid var(--green-softer);
+  }
+  .syarat-num {
+    width: 26px; height: 26px;
+    background: var(--green-mid);
+    color: white;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .syarat-item p { font-size: 13.5px; color: var(--text-mid); line-height: 1.5; font-weight: 400; }
+
+  /* ─── PRODUK ─── */
+  .produk-section { background: var(--cream); }
+  .produk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .produk-card {
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .produk-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(26,61,31,0.1); }
+  .produk-header {
+    background: var(--green-dark);
+    padding: 20px 24px 18px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .produk-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.3;
+  }
+  .produk-type {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-top: 3px;
+  }
+  .produk-icon {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+  .produk-body { padding: 20px 24px; }
+  .produk-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .produk-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .produk-row .label { font-size: 13px; color: var(--text-muted); font-weight: 400; }
+  .produk-row .value { font-size: 14px; color: var(--text-dark); font-weight: 600; }
+  .harga-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px !important;
+    color: var(--green-mid) !important;
+  }
+  .minimum-badge {
+    background: var(--gold-pale);
+    color: #7a5500;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid #f0d080;
+  }
+  .produk-footer {
+    padding: 14px 24px;
+    border-top: 1px solid var(--border);
+    background: var(--green-pale);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .produk-footer a {
+    font-size: 12px;
+    color: var(--green-mid);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .produk-footer a:hover { text-decoration: underline; }
+  .produk-footer::before { content: '✉'; font-size: 12px; }
+
+  /* ─── LOKASI ─── */
+  .lokasi-section { background: var(--white); }
+  .lokasi-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .lokasi-info { }
+  .lokasi-tag {
+    display: inline-block;
+    background: var(--green-pale);
+    color: var(--green-mid);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--green-softer);
+    margin-bottom: 16px;
+  }
+  .lokasi-addr {
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin: 16px 0 28px;
+  }
+  .lokasi-addr strong { color: var(--green-dark); font-weight: 600; }
+  .btn-maps {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green-mid);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-maps:hover { background: var(--green-dark); }
+  .map-frame {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(26,61,31,0.1);
+    aspect-ratio: 4/3;
+  }
+  .map-frame iframe { width: 100%; height: 100%; border: none; display: block; }
+
+  /* ─── DAFTAR CTA ─── */
+  .cta-section {
+    background: var(--green-dark);
+    padding: 80px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: rgba(200,149,42,0.06);
+    border-radius: 50%;
+  }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: white;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .cta-section p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    max-width: 500px;
+    margin: 0 auto 36px;
+    font-weight: 300;
+    line-height: 1.7;
+    position: relative;
+  }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-cta-main {
+    background: var(--gold);
+    color: white;
+    padding: 16px 48px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 6px 24px rgba(200,149,42,0.4);
+  }
+  .btn-cta-main:hover { background: #b8851e; transform: translateY(-2px); }
+  .btn-cta-tel {
+    background: transparent;
+    color: white;
+    padding: 16px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: background 0.2s;
+  }
+  .btn-cta-tel:hover { background: rgba(255,255,255,0.1); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0f2212;
+    color: rgba(255,255,255,0.55);
+    padding: 40px;
+    text-align: center;
+  }
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 8px;
+  }
+  footer p { font-size: 12px; line-height: 1.7; }
+  footer a { color: var(--gold-light); text-decoration: none; }
+  .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 20px auto; max-width: 400px; }
+
+  /* ─── RESPONSIVE: TABLET (max 1024px) ─── */
+  @media (max-width: 1024px) {
+    .hero h2 { font-size: 34px; }
+    .hero-stats { flex-direction: column; gap: 12px; }
+    .stat-card { min-width: 140px; padding: 16px 20px; }
+    .lokasi-inner { gap: 32px; }
+    .produk-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ─── RESPONSIVE: MOBILE (max 768px) ─── */
+  @media (max-width: 768px) {
+    .topbar { font-size: 10px; padding: 7px 16px; letter-spacing: 0; }
+    header { padding: 0 16px; position: relative; }
+    .header-inner { padding: 12px 0; gap: 12px; }
+    .logo-icon { width: 40px; height: 40px; border-radius: 8px; }
+    .logo-icon svg { width: 22px; height: 22px; }
+    .logo-text h1 { font-size: 15px; }
+    .logo-text p { font-size: 10px; }
+    .header-cta { padding: 9px 16px; font-size: 12px; }
+    .hero { padding: 40px 16px 48px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+    .hero h2 { font-size: 26px; line-height: 1.2; }
+    .hero p { font-size: 14px; margin-bottom: 28px; }
+    .hero-badge { font-size: 10px; padding: 5px 12px; }
+    .hero-btns { flex-direction: column; gap: 10px; }
+    .btn-primary { text-align: center; padding: 14px 24px; font-size: 14px; }
+    .btn-secondary { text-align: center; padding: 12px 24px; font-size: 14px; }
+    .hero-stats { flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .stat-card { min-width: 90px; padding: 12px 14px; flex: 1; }
+    .stat-card .num { font-size: 20px; }
+    .stat-card .lbl { font-size: 10px; }
+    .section { padding: 40px 16px; }
+    .section-title { font-size: 24px; }
+    .section-sub { font-size: 13px; margin-bottom: 24px; }
+    .notis-section { padding: 32px 16px; }
+    .notis-grid { grid-template-columns: 1fr; gap: 10px; }
+    .notis-item { padding: 13px; }
+    .notis-item p { font-size: 12.5px; }
+    .syarat-grid { grid-template-columns: 1fr; gap: 10px; }
+    .syarat-item p { font-size: 13px; }
+    .produk-grid { grid-template-columns: 1fr; gap: 16px; }
+    .produk-header { padding: 16px 18px 14px; }
+    .produk-header h3 { font-size: 15px; }
+    .produk-body { padding: 16px 18px; }
+    .harga-value { font-size: 20px !important; }
+    .lokasi-inner { grid-template-columns: 1fr; gap: 24px; }
+    .lokasi-addr { font-size: 14px; margin: 12px 0 20px; }
+    .map-frame { aspect-ratio: 4/3; }
+    .btn-maps { width: 100%; justify-content: center; padding: 13px 20px; }
+    .cta-section { padding: 56px 16px; }
+    .cta-section h2 { font-size: 26px; }
+    .cta-section p { font-size: 14px; }
+    .cta-btns { flex-direction: column; align-items: center; gap: 12px; }
+    .btn-cta-main { padding: 15px 36px; font-size: 15px; width: 100%; text-align: center; }
+    .btn-cta-tel { padding: 14px 24px; font-size: 14px; width: 100%; text-align: center; }
+    footer { padding: 32px 16px; }
+    footer .footer-logo { font-size: 14px; }
+  }
+
+  /* ─── RESPONSIVE: SMALL PHONE (max 400px) ─── */
+  @media (max-width: 400px) {
+    .hero h2 { font-size: 22px; }
+    .header-cta { display: none; }
+    .hero-stats { gap: 8px; }
+    .stat-card { padding: 10px 10px; }
+    .stat-card .num { font-size: 17px; }
+    .logo-text p { display: none; }
+  }
+
+  /* ─── ANIMATION ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge { animation: fadeUp 0.5s ease both; }
+  .hero h2 { animation: fadeUp 0.5s 0.1s ease both; }
+  .hero p { animation: fadeUp 0.5s 0.2s ease both; }
+  .hero-btns { animation: fadeUp 0.5s 0.3s ease both; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  Jabatan Perkhidmatan Veterinar Malaysia &nbsp;|&nbsp; Institut Teknologi Unggas, Masjid Tanah, Melaka
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-group">
+      <div class="logo-icon">
+        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 4C10.5 4 7 7 7 11c0 2.5 1.2 4.5 3 6L8 22h14l-2-5c1.8-1.5 3-3.5 3-6 0-4-3.5-7-8-7z" fill="rgba(255,255,255,0.9)"/>
+          <ellipse cx="11" cy="10" rx="1.5" ry="2" fill="#1a3d1f"/>
+          <ellipse cx="19" cy="10" rx="1.5" ry="2" fill="#1a3d1f"/>
+          <path d="M10 16c1.5 2 8.5 2 10 0" stroke="#1a3d1f" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M8 22h14l-1 4H9l-1-4z" fill="rgba(200,149,42,0.6)"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <h1>STPU</h1>
+        <p>Sistem Tempahan Produk Unggas<br>Institut Teknologi Unggas • JPV Malaysia</p>
+      </div>
+    </div>
+    <a href="https://script.google.com/macros/s/AKfycbyzKoMR4GFEx-qMc2OO7dkIMZij4vYwpL3JyqR0f-lBo7NVEGB4pW-iP6a8deYwvaK4rg/exec" class="header-cta" target="_blank">Daftar Akaun</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">&#x2714; Rasmi &amp; Dipercayai</div>
+      <h2>Tempahan <span>Produk Unggas</span><br>Terus Dari Institut</h2>
+      <p>Berurusan terus dengan Institut Teknologi Unggas, Masjid Tanah, Melaka. Kami tidak melantik sebarang agen atau orang tengah.</p>
+      <div class="hero-btns">
+        <a href="https://script.google.com/macros/s/AKfycbyzKoMR4GFEx-qMc2OO7dkIMZij4vYwpL3JyqR0f-lBo7NVEGB4pW-iP6a8deYwvaK4rg/exec" class="btn-primary" target="_blank">&#x1F4CB; Daftar Akaun STPU</a>
+        <a href="#produk" class="btn-secondary">Lihat Produk &#x2193;</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="num">6</div>
+        <div class="lbl">Jenis Produk</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">RM0.30</div>
+        <div class="lbl">Harga Bermula</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">Melaka</div>
+        <div class="lbl">Lokasi Pickup</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTIS PENTING -->
+<section class="section notis-section">
+  <div class="section-inner">
+    <div class="notis-label">
+      &#9888; Notis Penting
+    </div>
+    <div class="notis-grid">
+      <div class="notis-item">
+        <div class="notis-icon">!</div>
+        <p>Kami tidak melantik mana-mana agen atau orang tengah bagi transaksi jual beli</p>
+      </div>
+      <div class="notis-item">
+        <div class="notis-icon">!</div>
+        <p>Sila berurusan terus dengan kami di Institut Teknologi Unggas</p>
+      </div>
+      <div class="notis-item">
+        <div class="notis-icon">!</div>
+        <p>Pihak kami tidak menerima sebarang bayaran bagi semua tempahan yang dibuat</p>
+      </div>
+      <div class="notis-item">
+        <div class="notis-icon">!</div>
+        <p>Tempahan tidak boleh dibatalkan secara tiba-tiba</p>
+      </div>
+      <div class="notis-item">
+        <div class="notis-icon">!</div>
+        <p>Pengangkutan tidak disediakan — pihak pembeli harus menguruskan pengangkutan sendiri</p>
+      </div>
+      <div class="notis-item">
+        <div class="notis-icon">!</div>
+        <p>Perubahan harga dan tarikh akan dimaklumkan melalui Group Telegram</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYARAT TEMPAHAN -->
+<section class="section syarat-section">
+  <div class="section-inner">
+    <div class="section-title">Syarat &amp; Terma Tempahan</div>
+    <div class="section-sub">Sila baca dan fahami syarat berikut sebelum membuat tempahan</div>
+    <div class="syarat-grid">
+      <div class="syarat-item">
+        <div class="syarat-num">1</div>
+        <p>Harga dan jumlah stok produk tertakluk kepada pindaan dari semasa ke semasa oleh pihak Institut</p>
+      </div>
+      <div class="syarat-item">
+        <div class="syarat-num">2</div>
+        <p>Pihak Institut berhak mengubah tarikh mengambil tempahan — sebarang perubahan akan dimaklumkan dalam Group Telegram</p>
+      </div>
+      <div class="syarat-item">
+        <div class="syarat-num">3</div>
+        <p>Tarikh menetas adalah tarikh mengambil tempahan</p>
+      </div>
+      <div class="syarat-item">
+        <div class="syarat-num">4</div>
+        <p>Tempahan tidak boleh dibatalkan secara tiba-tiba</p>
+      </div>
+      <div class="syarat-item">
+        <div class="syarat-num">5</div>
+        <p>Pembeli perlu menguruskan pengangkutan sendiri — tiada perkhidmatan penghantaran disediakan</p>
+      </div>
+      <div class="syarat-item">
+        <div class="syarat-num">6</div>
+        <p>Daftarkan akaun STPU terlebih dahulu sebelum membuat tempahan melalui portal rasmi</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUK -->
+<section class="section produk-section" id="produk">
+  <div class="section-inner">
+    <div class="section-title">Senarai Produk</div>
+    <div class="section-sub">Harga adalah untuk rujukan — tertakluk kepada perubahan oleh pihak Institut</div>
+    <div class="produk-grid">
+
+      <!-- Telur Ayam Kampung Bernas -->
+      <div class="produk-card">
+        <div class="produk-header">
+          <div>
+            <div class="produk-type">Tempahan Telur</div>
+            <h3>Telur Ayam Kampung Bernas</h3>
+          </div>
+          <div class="produk-icon">🥚</div>
+        </div>
+        <div class="produk-body">
+          <div class="produk-row">
+            <span class="label">Harga Seunit</span>
+            <span class="value harga-value">RM 0.50</span>
+          </div>
+          <div class="produk-row">
+            <span class="label">Unit</span>
+            <span class="value">Sebiji</span>
+          </div>
+          <div class="produk-row">
+            <span class="label">Minimum Tempahan</span>
+            <span class="minimum-badge">200 biji</span>
+          </div>
+        </div>
+        <div class="produk-footer">
+          <a href="https://t.me/Unggas_Admin" target="_blank">Hubungi Admin Telegram</a>
+        </div>
+      </div>
+
+      <!-- Anak Ayam Kampung -->
+      <div class="produk-card">
+        <div class="produk-header">
+          <div>
+            <div class="produk-type">Tempahan Anak Ayam</div>
+            <h3>Anak Ayam Kampung</h3>
+          </div>
+          <div class="produk-icon">🐥</div>
+        </div>
+        <div class="produk-body">
+          <div class="produk-row">
+            <span class="label">Harga Seekor</span>
+            <span class="value harga-value">RM 1.50</span>
+          </div>
+          <div class="produk-row">
+            <span class="label">Unit</span>
+            <span class="value">Per Ekor</span>
+          </div>
+          <div class="produk-row">
+            <span class="label">Minimum Tempahan</span>
+            <span class="minimum-badge">50 ekor</span>
+          </div>
+        </div>
+        <div class="produk-footer">
+          <a href="https://t.me/Unggas_Admin" target="_blank">Hubungi Admin Telegram</a>
+        </div>
+      </div>
+
+      <!-- Anak Puyuh Pedaging IKTA -->
+      <div class="produk-card">
+        <div class="produk-header">
+          <div>
+            <div class="produk-type">Tempahan Anak Puyuh</div>
+            <h3>Anak Puyuh Pedaging (IKTA)</h3>
+          </div>
+          <div class="produk-icon">🐣</div>
+        </div>
+        <div class="produk-body">
+          <div class="produk-row">
+            <span class="label">Harga Seekor</span>
+            <span class="value harga-value">RM 1.00</span>
+          </div>
+          <div class="produk-row">
+            <span class="label">Unit</span>
+            <span class="value">Per Ekor</span>
+          </div>
+          <div class="produk-row">
+            <span class="label">Minimum Tempahan</span>
+            <span class="minimum-badge">100 ekor</span>
+          </div>
+        </div>
+        <div class="produk-footer">
+          <a href="https://t.me/Unggas_Admin" target="_blank">Hubungi Admin Telegram</a>
+        </div>
+      </div>
+
+      <!-- Telur Puyuh Pedaging Bernas -->
+      <div class="produk-card">
+        <div class="produk-header">
+          <div>
+            <div class="produk-type">Tempahan Telur Puyuh</div>
+            <h3>Telur Puyuh Pedaging Bernas</h3>
+          </div>
+          <div class="produk-icon">🫙</div>
+        </div>
+        <div class="produk-body">
+          <div class="produk-row">
+            <span class="label">Harga Sebiji</span>
+            <span class="value harga-value">RM 0.40</span>
+          </div>
+          <div class="produk-row">
+            <span class="label">Unit</span>
+            <span class="value">Sebiji</span>
+          </div>
+          <div class="produk-row">
+            <span class="label">Minimum Tempahan</span>
+            <span class="minimum-badge">1,000 biji</span>
+          </div>
+        </div>
+        <div class="produk-footer">
+          <a href="https://t.me/Unggas_Admin" target="_blank">Hubungi Admin Telegram</a>
+        </div>
+      </div>
+
+      <!-- Anak Puyuh Penelur -->
+      <div class="produk-card">
+        <div class="produk-header">
+          <div>
+            <div class="produk-type">Tempahan Anak Puyuh</div>
+            <h3>Anak Puyuh Penelur</h3>
+          </div>
+          <div class="produk-icon">🐤</div>
+        </div>
+        <div class="produk-body">
+          <div class="produk-row">
+            <span class="label">Harga Seekor</span>
+            <span class="value harga-value">RM 0.40</span>
+          </div>
+          <div class="produk-row">
+            <span class="label">Unit</span>
+            <span class="value">Per Ekor</span>
+          </div>
+          <div class="produk-row">
+            <span class="label">Minimum Tempahan</span>
+            <span class="minimum-badge">100 ekor</span>
+          </div>
+        </div>
+        <div class="produk-footer">
+          <a href="https://t.me/Unggas_Admin" target="_blank">Hubungi Admin Telegram</a>
+        </div>
+      </div>
+
+      <!-- Telur Puyuh Penelur Bernas -->
+      <div class="produk-card">
+        <div class="produk-header">
+          <div>
+            <div class="produk-type">Tempahan Telur Puyuh</div>
+            <h3>Telur Puyuh Penelur Bernas</h3>
+          </div>
+          <div class="produk-icon">🥚</div>
+        </div>
+        <div class="produk-body">
+          <div class="produk-row">
+            <span class="label">Harga Sebiji</span>
+            <span class="value harga-value">RM 0.30</span>
+          </div>
+          <div class="produk-row">
+            <span class="label">Unit</span>
+            <span class="value">Sebiji</span>
+          </div>
+          <div class="produk-row">
+            <span class="label">Minimum Tempahan</span>
+            <span class="minimum-badge">1,000 biji</span>
+          </div>
+        </div>
+        <div class="produk-footer">
+          <a href="https://t.me/Unggas_Admin" target="_blank">Hubungi Admin Telegram</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LOKASI -->
+<section class="section lokasi-section">
+  <div class="section-inner">
+    <div class="lokasi-inner">
+      <div class="lokasi-info">
+        <div class="lokasi-tag">&#x1F4CD; Lokasi Pickup</div>
+        <div class="section-title">Cara Mengambil<br>Tempahan</div>
+        <p class="lokasi-addr">
+          Semua tempahan perlu diambil sendiri di:<br><br>
+          <strong>Institut Teknologi Unggas</strong><br>
+          Masjid Tanah, Melaka<br><br>
+          Tiada perkhidmatan penghantaran. Sila uruskan pengangkutan sendiri.
+        </p>
+        <a href="https://maps.app.goo.gl/FNMtEZ4jbq6rXnFp6" class="btn-maps" target="_blank">
+          &#x1F5FA; Buka Google Maps
+        </a>
+      </div>
+      <div class="map-frame">
+        <iframe
+          src="https://www.google.com/maps?q=Institut+Teknologi+Unggas+Masjid+Tanah+Melaka&output=embed"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA DAFTAR -->
+<section class="cta-section">
+  <h2>Bersedia Untuk Membuat Tempahan?</h2>
+  <p>Daftarkan akaun STPU anda terlebih dahulu. Selepas pendaftaran berjaya, anda akan terus dibawa ke portal tempahan.</p>
+  <div class="cta-btns">
+    <a href="https://script.google.com/macros/s/AKfycbyzKoMR4GFEx-qMc2OO7dkIMZij4vYwpL3JyqR0f-lBo7NVEGB4pW-iP6a8deYwvaK4rg/exec" class="btn-cta-main" target="_blank">
+      &#x1F4CB; Daftar Akaun STPU
+    </a>
+    <a href="https://t.me/Unggas_Admin" class="btn-cta-tel" target="_blank">
+      &#x1F4AC; Telegram Admin
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">STPU — Sistem Tempahan Produk Unggas</div>
+  <p>Institut Teknologi Unggas, Jabatan Perkhidmatan Veterinar Malaysia</p>
+  <hr class="footer-divider">
+  <p>
+    Pertanyaan: <a href="https://t.me/Unggas_Admin" target="_blank">@Unggas_Admin</a> di Telegram<br>
+    &copy; 2025 Institut Teknologi Unggas. Hak Cipta Terpelihara.
+  </p>
+</footer>
+
+</body>
+</html>
