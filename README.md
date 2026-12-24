@@ -6,7 +6,7 @@ Laman utama S.T.P.U. Hosting: GitHub Pages → https://stpuitu.github.io/main/
   - Header: 3 logo rasmi (Jata KPKM, JPV, TVET Malaysia) + butang **Daftar / Log Masuk** (kekal kelihatan di telefon, dikecilkan).
   - Butang **Daftar / Log Masuk** (header, hero, CTA bawah) → https://stpuitu.github.io/daftar/ — satu pintu Google Sign-In untuk pelanggan baharu (daftar) dan sedia ada (log masuk).
   - Footer: pautan halus "Kegunaan admin sahaja" → https://stpuitu.github.io/admin/ (admin guna halaman sendiri; butang Google di /daftar/ ialah untuk pelanggan dan akan mendaftarkan admin sebagai pembeli).
-- PWA (Dis 2026): `manifest.json` + `sw.js` (cache `stpu-main-cache-v4`, halaman network-first, aset cache-first). Naikkan versi `CACHE_NAME` bila ubah fail yang di-cache. Scope `/main/` sahaja; Tempah menggunakan service worker sendiri.
+- PWA (Dis 2026): `manifest.json` + `sw.js` (cache `stpu-main-cache-v5`, halaman network-first, aset cache-first). Naikkan versi `CACHE_NAME` bila ubah fail yang di-cache. Scope `/main/` sahaja; Tempah menggunakan service worker sendiri.
 - `privasi.html`: dasar privasi (digunakan oleh skrin persetujuan Google OAuth)
 - `assets/`: logo yang dihos sendiri (jangan guna pautan ibb.co — sering rosak)
 
@@ -24,3 +24,4 @@ Laman utama S.T.P.U. Hosting: GitHub Pages → https://stpuitu.github.io/main/
 
 - `tema.css` mengatasi gaya asal dalam `index.html`. Naikkan `?v=` dan `CACHE_NAME` apabila ia berubah.
 - Corak yang sama digunakan pada `tempah`, `daftar` dan `admin`.
+- Kad produk: tekan mana-mana bahagian kad untuk ke `https://stpuitu.github.io/tempah/#<kunci-produk>`; halaman tempah terus membuka borang produk itu. Kunci mesti sama dengan `PRODUK` dalam `tempah/app.js`.
