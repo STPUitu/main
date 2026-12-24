@@ -1,8 +1,9 @@
 const CACHE_PREFIX = 'stpu-main-cache-';
-const CACHE_NAME = CACHE_PREFIX + 'v3';
+const CACHE_NAME = CACHE_PREFIX + 'v4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './tema.css',
   './manifest.json',
   './privasi.html',
   './assets/s_1-Jata-KPKM.png',
