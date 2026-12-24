@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'stpu-main-cache-';
-const CACHE_NAME = CACHE_PREFIX + 'v5';
+const CACHE_NAME = CACHE_PREFIX + 'v6';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -41,7 +41,7 @@ self.addEventListener('fetch', function(event) {
   if (!SHELL_URLS.has(url.href)) return;
 
   const offline = () => caches.open(CACHE_NAME).then(cache => cache.match(url.href));
-  if (event.request.mode === 'navigate') {
+  if (event.request.mode === 'navigate' || url.pathname.endsWith('.css')) { // HTML dan CSS mesti sepadan
     event.respondWith(fetch(event.request).catch(offline));
   } else {
     event.respondWith(offline().then(response => response || fetch(event.request)));
